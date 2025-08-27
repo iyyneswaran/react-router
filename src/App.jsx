@@ -5,6 +5,8 @@ import Contact from './components/contact';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import IEEEDayHero from './components/ieee';
 import User from './components/User';
+import OldBooks from './components/OldBook';
+import NewBooks from './components/NewBooks';
 
 function App() {
   return (
@@ -16,12 +18,19 @@ function App() {
           <li><Link to='/contact-us'>Contact Us</Link></li>
           <li><Link to='/user/1'>User 1</Link></li>
           <li><Link to='/user/2'>User 2</Link></li>
+          <li><Link to='/book-types/old_books'>Old books</Link></li>
+          <li><Link to='/book-types/new_books'>New books</Link></li>
         </ul>
         <Routes>
           <Route path='/' element={<Home />} />
           <Route path='/about' element={<About />} />
           <Route path='/contact-us' element={<Contact />} />
           <Route path='/user/:id' element={<User />} />
+          {/* nested routes  */}
+          <Route path='/book-types'>
+            <Route path='old_books' element={<OldBooks />} />
+            <Route path='new_books' element={<NewBooks />} />
+          </Route>
         </Routes>
       </BrowserRouter>
 

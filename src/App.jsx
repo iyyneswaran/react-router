@@ -7,6 +7,8 @@ import IEEEDayHero from './components/ieee';
 import User from './components/User';
 import OldBooks from './components/OldBook';
 import NewBooks from './components/NewBooks';
+import Login from './components/Login';
+import Dashboard from './components/Dashboard';
 
 function App() {
   return (
@@ -20,6 +22,7 @@ function App() {
           <li><Link to='/user/2'>User 2</Link></li>
           <li><Link to='/book-types/old_books'>Old books</Link></li>
           <li><Link to='/book-types/new_books'>New books</Link></li>
+          <li><Link to='/login'>Login</Link></li>
         </ul>
         <Routes>
           <Route path='/' element={<Home />} />
@@ -31,6 +34,8 @@ function App() {
             <Route path='old_books' element={<OldBooks />} />
             <Route path='new_books' element={<NewBooks />} />
           </Route>
+          <Route path='/login' element={<Login />} />
+          <Route path='/dashboard' element={<Dashboard />} />
         </Routes>
       </BrowserRouter>
 
